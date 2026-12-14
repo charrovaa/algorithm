@@ -34,9 +34,11 @@ class Solution {
                 if (cur[0] + dy[i] >= 0 && cur[0] + dy[i] < map.length &&
                     cur[1] + dx[i] >= 0 && cur[1] + dx[i] < map[0].length) {
                         int[] next = new int[]{cur[0] + dy[i], cur[1] + dx[i], cur[2] + 1};
-                        if (map[next[0]][next[1]] != 'X') queue.offer(next);
                         if (map[next[0]][next[1]] == target) return next;
-                        map[next[0]][next[1]] = 'X';
+                        if (map[next[0]][next[1]] != 'X') {
+                            queue.offer(next);
+                            map[next[0]][next[1]] = 'X';
+                        }
                     }
             }
         }
