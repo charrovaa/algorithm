@@ -9,7 +9,7 @@ class Solution {
         for (int row = 0; row < maps.length; row++) {
             for (int col = 0; col < maps[0].length(); col++) {
                 map1[row][col] = maps[row].charAt(col);
-                map2[row][col] = maps[row].charAt(col);
+                map2[row][col] = map1[row][col];
                 if (map1[row][col] == 'S') start = new int[]{row, col, 0};
             }
         }
@@ -23,7 +23,7 @@ class Solution {
     }
 
     private int[] bfs(char[][] map, int[] start, char target) { // return {row, col, cnt}
-        Queue<int[]> queue = new LinkedList<>();
+        Queue<int[]> queue = new ArrayDeque<>();
         int[] dy = new int[]{-1, 1, 0, 0};
         int[] dx = new int[]{0, 0, -1, 1};
         queue.offer(start);
